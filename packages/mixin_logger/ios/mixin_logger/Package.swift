@@ -6,7 +6,8 @@ import PackageDescription
 let package = Package(
     name: "mixin_logger",
     platforms: [
-        .iOS("12.0")
+        // Matches the iOS deployment target declared in mixin_logger.podspec.
+        .iOS("11.0")
     ],
     products: [
         // `mixin_logger` is an FFI plugin whose Dart bindings load the native

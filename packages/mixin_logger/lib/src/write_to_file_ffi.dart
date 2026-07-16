@@ -16,14 +16,20 @@ final DynamicLibrary _dylib = () {
     // Manager it is named after the SPM product (`mixin-logger`, because
     // Flutter references plugin products with underscores replaced by
     // hyphens). Try both so the plugin loads with either integration.
-    for (final framework in const ['mixin_logger', 'mixin-logger']) {
+    const frameworks = ['mixin_logger', 'mixin-logger'];
+    Object? lastError;
+    for (final framework in frameworks) {
       try {
         return DynamicLibrary.open('$framework.framework/$framework');
-      } catch (_) {
-        continue;
+      } catch (error) {
+        lastError = error;
       }
     }
-    throw UnsupportedError('Failed to load the $_libName dynamic library.');
+    throw StateError(
+      'Failed to load the $_libName dynamic library. Tried '
+      '${frameworks.map((f) => '$f.framework/$f').join(', ')}. '
+      'Last error: $lastError',
+    );
   }
   if (Platform.isAndroid || Platform.isLinux) {
     return DynamicLibrary.open('lib$_libName.so');
